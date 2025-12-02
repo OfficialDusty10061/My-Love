@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Sana 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+html,body{
+margin:0;
+padding:0;
+font-family:'Segoe UI',sans-serif;
+scroll-behavior:smooth;
+overflow-x:hidden;
+color:white;
+}
+
+body{
+background:linear-gradient(-45deg,#ff6a88,#ff99ac,#ffdde1,#ff4d6d);
+background-size:400% 400%;
+animation:bgMove 12s infinite ease-in-out;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+#loveHeader{
+position:fixed;
+top:10px;
+width:100%;
+text-align:center;
+font-size:2.8em;
+font-weight:bold;
+z-index:100;
+background:linear-gradient(90deg,#fff,#ff6a88,#fff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:pulse 2s infinite, glow 2s infinite;
+}
+
+@keyframes glow{
+0%,100%{text-shadow:0 0 10px white,0 0 25px pink;}
+50%{text-shadow:0 0 20px white,0 0 50px hotpink;}
+}
+@keyframes pulse{
+0%,100%{transform:scale(1);}
+50%{transform:scale(1.08);}
+}
+
+.section{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:30px;
+font-size:1.7em;
+opacity:0;
+transform:translateY(50px);
+transition:1s;
+}
+
+.section.visible{
+opacity:1;
+transform:translateY(0);
+}
+
+.animeBox{
+margin-top:20px;
+font-size:1.3em;
+animation:floaty 3s infinite ease-in-out;
+}
+
+@keyframes floaty{
+0%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+100%{transform:translateY(0);}
+}
+
+.hearts,.emoji,canvas{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:-1;
+}
+
+.heart{
+position:absolute;
+width:20px;
+height:20px;
+background:red;
+transform:rotate(45deg);
+animation:float 8s infinite ease-in;
+}
+
+.heart::before,.heart::after{
+content:'';
+position:absolute;
+width:20px;
+height:20px;
+background:red;
+border-radius:50%;
+}
+.heart::before{top:-10px;}
+.heart::after{left:-10px;}
+
+@keyframes float{
+from{transform:translateY(110vh) rotate(45deg);opacity:0;}
+to{transform:translateY(-10vh) rotate(45deg);opacity:1;}
+}
+
+.emoji{
+font-size:2em;
+}
+
+#startBtn{
+position:fixed;
+bottom:40px;
+left:50%;
+transform:translateX(-50%);
+padding:12px 30px;
+border:none;
+border-radius:30px;
+font-size:1.2em;
+background:white;
+color:#ff4d6d;
+cursor:pointer;
+font-weight:bold;
+z-index:200;
+}
+</style>
+</head>
+
+<body>
+
+<div id="loveHeader">I LOVE YOU, SANA 💖🔥</div>
+
+<button id="startBtn">Start Our Forever 💌</button>
+
+<div class="section">🌸 “Sana, from the moment you walked into my life, everything changed.”  
+<div class="animeBox">💞 Anime You & Me — first meet 💞</div>
+</div>
+
+<div class="section">🌅 “We walk hand in hand beneath golden sunsets, laughing like the world belongs only to us.”  
+<div class="animeBox">🏖️ Anime Couple at the beach</div>
+</div>
+
+<div class="section">👨‍👩‍👧‍👦 “Two beautiful kids run around us, carrying our smiles and our dreams.”  
+<div class="animeBox">👨‍👩‍👧‍👦 Anime Family Energy</div>
+</div>
+
+<div class="section">🌍 “We travel the world — mountains, oceans, cities, cafés, sunsets, starlit roads.”  
+<div class="animeBox">✈️ Anime Travel Couple Mode</div>
+</div>
+
+<div class="section">🦸‍♂️🦸‍♀️ “We cosplay together, laugh together, become heroes in our own little universe.”  
+<div class="animeBox">✨ Anime Hero Couple ✨</div>
+</div>
+
+<div class="section">🌌 “Late night talks. Stargazing. Soft music. Your head on my shoulder.”  
+<div class="animeBox">🌠 Anime Moonlight Romance</div>
+</div>
+
+<div class="section">💍 “No matter where the world takes us… my forever is always you, Sana.”  
+<div class="animeBox">💖 Anime Wedding Future 💖</div>
+</div>
+
+<div class="section">🔥 “Every heartbeat. Every dream. Every lifetime… I choose you.”  
+<div class="animeBox">❤️ Anime Eternal Love ❤️</div>
+</div>
+
+<div class="hearts" id="hearts"></div>
+<canvas id="fireworks"></canvas>
+
+<audio id="bgMusic" loop>
+<source src="https://cdn.pixabay.com/download/audio/2023/03/15/audio_1a2dc85b2f.mp3">
+</audio>
+
+<script>
+const sections=document.querySelectorAll('.section');
+function reveal(){
+sections.forEach(sec=>{
+const top=sec.getBoundingClientRect().top;
+if(top<window.innerHeight-100){sec.classList.add('visible');}
+});
+}
+window.addEventListener('scroll',reveal);
+reveal();
+
+// hearts
+function makeHeart(){
+const h=document.createElement('div');
+h.className='heart';
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(Math.random()*3+5)+"s";
+document.getElementById('hearts').appendChild(h);
+setTimeout(()=>h.remove(),8000);
+}
+setInterval(makeHeart,300);
+
+// emojis
+function makeEmoji(){
+const emojis=["💖","✨","🌙","🌸","🌟","🔥"];
+const e=document.createElement('div');
+e.className="emoji";
+e.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+e.style.left=Math.random()*100+"vw";
+e.style.top=Math.random()*100+"vh";
+document.body.appendChild(e);
+setTimeout(()=>e.remove(),10000);
+}
+setInterval(makeEmoji,500);
+
+// fireworks
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+let particles=[];
+
+function firework(){
+for(let i=0;i<40;i++){
+particles.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height/2,
+dx:(Math.random()-0.5)*5,
+dy:(Math.random()-0.5)*5,
+life:100
+});
+}
+}
+setInterval(firework,1500);
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+particles.forEach((p,i)=>{
+p.x+=p.dx;
+p.y+=p.dy;
+p.life--;
+ctx.fillStyle="white";
+ctx.beginPath();
+ctx.arc(p.x,p.y,2,0,Math.PI*2);
+ctx.fill();
+if(p.life<=0)particles.splice(i,1);
+});
+requestAnimationFrame(animate);
+}
+animate();
+
+document.getElementById("startBtn").onclick=()=>{
+document.getElementById("bgMusic").play();
+document.getElementById("startBtn").style.display="none";
+};
+</script>
+
+</body>
+</html>
